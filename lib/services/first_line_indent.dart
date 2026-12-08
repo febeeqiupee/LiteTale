@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:wild/src/rust/api/database.dart';
 
-/// 棣栬缂╄繘锛氭棣栫暀鍑犱釜鍏ㄨ瀛楃锛?~10锛夛紝鎸佷箙鍖栧湪鏈湴灞炴€ч噷銆?class FirstLineIndentSetting {
+/// 首行缩进：段首留几个全角字符（0~10），持久化在本地属性里。
+class FirstLineIndentSetting {
   static const String _key = 'first_line_indent';
   static const int defaultValue = 3;
   static const int maxValue = 10;
@@ -14,16 +15,13 @@ import 'package:wild/src/rust/api/database.dart';
   static Future<void> load() async {
     try {
       final saved = await loadProperty(key: _key);
-      if (saved.isNotEmpty) {
-        final parsed = int.tryParse(saved);
-        if (parsed != null) {
-          _chars = parsed.clamp(0, maxValue);
-          notifier.value = _chars;
-        }
+      final parsed = saved.isEmpty ? null : int.tryParse(saved);
+      if (parsed != null) {
+        _chars = parsed.clamp(0, maxValue);
       } else {
         _chars = defaultValue;
-        notifier.value = _chars;
       }
+      notifier.value = _chars;
     } catch (_) {}
   }
 
