@@ -4,7 +4,6 @@ import 'package:wild/services/reader_typography.dart';
 import 'package:wild/models/reader_document.dart';
 import 'package:wild/services/reader_rich_paginator.dart';
 import 'package:wild/services/reader_mark_text.dart';
-import 'package:wild/services/first_line_indent.dart';
 
 /// Every iteration consumes content or flushes a nonempty page.
 List<ReaderPage> paginateReaderContent({
@@ -16,6 +15,7 @@ List<ReaderPage> paginateReaderContent({
   required double lineHeight,
   String? fontFamily,
   int fontWeight = 400,
+  int indentChars = 3,
   TextScaler textScaler = TextScaler.noScaling,
   bool boldText = false,
   ReaderDocument? document,
@@ -73,9 +73,8 @@ List<ReaderPage> paginateReaderContent({
   }
 
   void text(String paragraph, int sourceOffset) {
-    final indent = FirstLineIndentSetting.chars;
-    if (indent > 0 && paragraph.trim().isNotEmpty) {
-      paragraph = ('\u3000' * indent) + paragraph.trimLeft();
+    if (paragraph.trim().isNotEmpty && indentChars > 0) {
+      paragraph = '\u3000' * indentChars + paragraph.trimLeft();
     }
     while (paragraph.isNotEmpty) {
       final painter = TextPainter(
