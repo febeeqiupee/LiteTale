@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:wild/src/rust/api/database.dart';
 
-/// 首行缩进：段首留几个全角字符（0~10），持久化在本地属性里。
+/// First-line indent: full-width spaces at each paragraph start (0-10).
 class FirstLineIndentSetting {
   static const String _key = 'first_line_indent';
   static const int defaultValue = 3;
@@ -15,13 +15,13 @@ class FirstLineIndentSetting {
   static Future<void> load() async {
     try {
       final saved = await loadProperty(key: _key);
-      final parsed = saved.isEmpty ? null : int.tryParse(saved);
-      if (parsed != null) {
-        _chars = parsed.clamp(0, maxValue);
-      } else {
-        _chars = defaultValue;
+      if (saved.isNotEmpty) {
+        final parsed = int.tryParse(saved);
+        if (parsed != null) {
+          _chars = parsed.clamp(0, maxValue);
+          notifier.value = _chars;
+        }
       }
-      notifier.value = _chars;
     } catch (_) {}
   }
 
