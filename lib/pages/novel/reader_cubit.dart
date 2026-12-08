@@ -25,6 +25,7 @@ import 'package:wild/pages/novel/line_height_cubit.dart';
 import 'package:wild/sources/source_api.dart';
 import 'package:wild/pages/novel/font_size_cubit.dart';
 import 'package:wild/pages/novel/font_weight_cubit.dart';
+import 'package:wild/services/first_line_indent.dart';
 import 'package:wild/pages/novel/paragraph_spacing_cubit.dart';
 import '../../src/rust/wenku8/models.dart';
 import 'package:wild/pages/novel/top_bar_height_cubit.dart';
@@ -1060,6 +1061,7 @@ class ReaderCubit extends Cubit<ReaderState> {
       lineHeight: lineHeight,
       fontFamily: fontFamily,
       fontWeight: layout.fontWeight,
+      indentChars: FirstLineIndentSetting.chars,
       textScaler: layout.textScaler,
       boldText: layout.boldText,
     );
