@@ -319,9 +319,9 @@ class ReaderSettingsPanel extends StatelessWidget {
               builder: (context, indent, _) => ReaderSettingSlider(
                 key: const ValueKey('reader-first-line-indent'),
                 icon: Icons.format_indent_increase,
-                title: '棣栬缂╄繘',
-                description: '娈甸绌哄嚭鐨勫搴?路 ${indent} 瀛?,
-                unit: '瀛?,
+                title: '首行缩进',
+                description: '每段第一行留出的空白 · ${indent} 字',
+                unit: '字',
                 value: indent.toDouble(),
                 min: 0,
                 max: 10,
