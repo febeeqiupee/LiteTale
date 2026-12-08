@@ -58,6 +58,9 @@ List<ReaderPage> paginateReaderContent({
   }
 
   void text(String paragraph) {
+    if (paragraph.trim().isEmpty) return;
+    // 首行缩进：段首垫两个全角空格（中文排版习惯）。
+    paragraph = '\u3000\u3000${paragraph.trimLeft()}';
     while (paragraph.isNotEmpty) {
       final painter = TextPainter(
         textDirection: TextDirection.ltr,
