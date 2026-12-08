@@ -23,6 +23,7 @@ class ReaderPaginationInput {
     required this.fontSize,
     required this.paragraphSpacing,
     required this.lineHeight,
+    required this.indentChars,
     required this.fontFamily,
     required this.fontWeight,
     required this.textScaler,
@@ -42,6 +43,7 @@ class ReaderPaginationInput {
   final double fontSize;
   final double paragraphSpacing;
   final double lineHeight;
+  final int indentChars;
   final String? fontFamily;
   final int fontWeight;
   final TextScaler textScaler;
@@ -105,6 +107,7 @@ class ReaderPaginationCache {
     required double fontSize,
     required double paragraphSpacing,
     required double lineHeight,
+    int indentChars = 3,
     String? fontFamily,
     int fontWeight = 400,
     TextScaler textScaler = TextScaler.noScaling,
@@ -126,6 +129,7 @@ class ReaderPaginationCache {
       fontSize: fontSize,
       paragraphSpacing: paragraphSpacing,
       lineHeight: lineHeight,
+      indentChars: indentChars,
       fontFamily: fontFamily,
       fontWeight: fontWeight,
       textScaler: textScaler,
@@ -152,6 +156,7 @@ class ReaderPaginationCache {
       fontSize: fontSize,
       paragraphSpacing: paragraphSpacing,
       lineHeight: lineHeight,
+      indentChars: indentChars,
       fontFamily: fontFamily,
       fontWeight: fontWeight,
       textScaler: textScaler,
@@ -204,6 +209,7 @@ class ReaderPaginationCache {
         fontSize: input.fontSize,
         paragraphSpacing: input.paragraphSpacing,
         lineHeight: input.lineHeight,
+        indentChars: input.indentChars,
         fontFamily: input.fontFamily,
         fontWeight: input.fontWeight,
         textScaler: input.textScaler,
@@ -231,6 +237,7 @@ class _ReaderPaginationKey {
     required this.fontSize,
     required this.paragraphSpacing,
     required this.lineHeight,
+    required this.indentChars,
     required this.fontFamily,
     required this.fontWeight,
     required this.textScaler,
@@ -250,6 +257,7 @@ class _ReaderPaginationKey {
   final double fontSize;
   final double paragraphSpacing;
   final double lineHeight;
+  final int indentChars;
   final String? fontFamily;
   final int fontWeight;
   final TextScaler textScaler;
@@ -272,6 +280,7 @@ class _ReaderPaginationKey {
       fontSize == other.fontSize &&
       paragraphSpacing == other.paragraphSpacing &&
       lineHeight == other.lineHeight &&
+      indentChars == other.indentChars &&
       fontFamily == other.fontFamily &&
       fontWeight == other.fontWeight &&
       (identical(textScaler, other.textScaler) ||
@@ -293,6 +302,7 @@ class _ReaderPaginationKey {
     fontSize,
     paragraphSpacing,
     lineHeight,
+    indentChars,
     fontFamily,
     fontWeight,
     textScaler,
