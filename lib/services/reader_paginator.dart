@@ -73,7 +73,7 @@ List<ReaderPage> paginateReaderContent({
 
   void text(String paragraph, int sourceOffset) {
     if (paragraph.trim().isNotEmpty) {
-      paragraph = '\u3000\u3000' + paragraph.trimLeft();
+      paragraph = '\u3000\u3000\u3000' + paragraph.trimLeft();
     }
     while (paragraph.isNotEmpty) {
       final painter = TextPainter(
