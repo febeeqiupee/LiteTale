@@ -19,6 +19,7 @@ import 'package:wild/pages/auth_cubit.dart';
 import 'package:wild/pages/novel/font_size_cubit.dart';
 import 'package:wild/pages/novel/font_weight_cubit.dart';
 import 'package:wild/pages/novel/paragraph_spacing_cubit.dart';
+import 'package:wild/services/first_line_indent.dart';
 import 'package:wild/pages/novel/line_height_cubit.dart';
 import 'package:wild/pages/novel/theme_cubit.dart';
 import 'package:wild/pages/novel/reader_type_cubit.dart';
@@ -100,6 +101,7 @@ class _InitPageState extends State<InitPage> {
       fontSizeCubit.loadFontSize(),
       fontWeightCubit.loadWeight(),
       paragraphSpacingCubit.loadSpacing(),
+      FirstLineIndentSetting.load(),
       lineHeightCubit.loadLineHeight(),
       themeCubit.loadTheme(),
       authCubit.init(),

@@ -1,4 +1,5 @@
 import 'package:wild/theme/ios_system_colors.dart';
+import 'package:wild/services/first_line_indent.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
@@ -312,6 +313,21 @@ class ReaderSettingsPanel extends StatelessWidget {
               0,
               60,
               spacing.updateSpacing,
+            ),
+            ValueListenableBuilder<int>(
+              valueListenable: FirstLineIndentSetting.notifier,
+              builder: (context, indent, _) => ReaderSettingSlider(
+                key: const ValueKey('reader-first-line-indent'),
+                icon: Icons.format_indent_increase,
+                title: '棣栬缂╄繘',
+                description: '娈甸绌哄嚭鐨勫搴?路 ${indent} 瀛?,
+                unit: '瀛?,
+                value: indent.toDouble(),
+                min: 0,
+                max: 10,
+                decimals: 0,
+                onSaved: (v) => _save(context, () => FirstLineIndentSetting.save(v.round())),
+              ),
             ),
             slider(
               'reader-left-padding',
