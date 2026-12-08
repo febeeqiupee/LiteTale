@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:wild/src/rust/api/database.dart';
 
-/// 棣栬缂╄繘锛氭棣栫┖鍑犱釜鍏ㄨ瀛楃锛?~10锛夛紝鎸佷箙鍖栧湪鏈湴灞炴€ч噷銆?class FirstLineIndentSetting {
+/// 棣栬缂╄繘锛氭棣栫暀鍑犱釜鍏ㄨ瀛楃锛?~10锛夛紝鎸佷箙鍖栧湪鏈湴灞炴€ч噷銆?class FirstLineIndentSetting {
   static const String _key = 'first_line_indent';
-  static const int defaultValue = 2;
+  static const int defaultValue = 3;
   static const int maxValue = 10;
 
   static int _chars = defaultValue;
@@ -20,6 +20,9 @@ import 'package:wild/src/rust/api/database.dart';
           _chars = parsed.clamp(0, maxValue);
           notifier.value = _chars;
         }
+      } else {
+        _chars = defaultValue;
+        notifier.value = _chars;
       }
     } catch (_) {}
   }
